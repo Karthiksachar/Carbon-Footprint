@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>my carbon notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFE9DC;
+    --paper2:#E7E0CE;
+    --ink:#2B2A26;
+    --ink-soft:#55524A;
+    --leaf:#4C6B3C;
+    --leaf-dark:#37502B;
+    --rust:#B5562E;
+    --mustard:#C99A2E;
+    --blue:#3E6E8E;
+    --line:#2B2A2680;
+    --pencil:#2B2A2640;
+    --tape:#D8CBA3;
+
+    --hand:'Caveat', cursive;
+    --hand2:'Patrick Hand', cursive;
+    --mono:'Space Mono', monospace;
+    --sans:'Archivo', sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--pencil) 1px, transparent 1px),
+      linear-gradient(90deg, var(--pencil) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: -1px -1px;
+    min-height:100vh;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important;}
+  }
+  ::selection{background:var(--mustard); color:var(--ink);}
+  a{color:inherit;}
+
+  /* paper texture */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:999; opacity:.05; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+
+  /* ============ header ============ */
+  header{padding:22px 0 0;}
+  .head-row{
+    display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;
+    padding-bottom:14px; border-bottom:2.5px solid var(--ink); position:relative;
+  }
+  .head-row::after{
+    content:""; position:absolute; left:0; right:0; bottom:-6px; height:1.5px; background:var(--ink); opacity:.4;
+  }
+  .logo{font-family:var(--hand); font-size:2.1rem; font-weight:700; color:var(--ink); line-height:1; transform:rotate(-1.5deg); display:inline-block;}
+  .logo .dot{color:var(--rust);}
+  .logo-sub{font-family:var(--mono); font-size:.66rem; color:var(--ink-soft); letter-spacing:.04em; margin-top:2px;}
+
+  nav{display:flex; gap:22px; align-items:center; padding-top:8px;}
+  .nav-link{
+    font-family:var(--sans); font-weight:600; font-size:.86rem; color:var(--ink); text-decoration:none;
+    background:none; border:none; cursor:pointer; padding:4px 2px; position:relative;
+  }
+  .nav-link::after{
+    content:""; position:absolute; left:-2px; right:-2px; bottom:-3px; height:3px;
+    background:var(--mustard); transform:scaleX(0); transform-origin:left; transition:transform .25s ease;
+  }
+  .nav-link:hover::after, .nav-link.active::after{transform:scaleX(1);}
+  .nav-link.active{color:var(--leaf-dark);}
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible{outline:2.5px dashed var(--rust); outline-offset:3px;}
+
+  /* ============ hero ============ */
+  .hero{padding:46px 0 30px; position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:46px; align-items:start;}
+
+  .scrawl-tag{
+    display:inline-block; font-family:var(--hand2); font-size:.95rem; color:var(--leaf-dark);
+    background:#fff8; border:1.5px solid var(--leaf-dark); border-radius:3px; padding:3px 11px 4px;
+    transform:rotate(-2deg); margin-bottom:18px; box-shadow:2px 2px 0 var(--leaf-dark);
+  }
+
+  h1.hero-title{
+    font-family:var(--sans); font-weight:800; font-size:clamp(2.1rem,4vw,3.1rem);
+    line-height:1.05; letter-spacing:-.02em; color:var(--ink); margin:0 0 18px;
+  }
+  h1.hero-title .scribble{
+    font-family:var(--hand); font-weight:700; color:var(--rust); font-size:1.18em;
+    display:inline-block; transform:rotate(-1deg);
+  }
+  .underline-sketch{position:relative; display:inline-block;}
+  .underline-sketch svg{position:absolute; left:0; bottom:-9px; width:100%; height:10px;}
+
+  .hero-sub{font-size:1rem; line-height:1.7; color:var(--ink-soft); max-width:48ch; margin-bottom:24px;}
+  .hero-sub .hl{background:linear-gradient(transparent 60%, #C99A2E55 60%); padding:0 1px;}
+
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap; align-items:center;}
+  .btn{
+    font-family:var(--sans); font-weight:700; font-size:.88rem;
+    padding:11px 20px; border-radius:8px; border:2.5px solid var(--ink); cursor:pointer;
+    display:inline-flex; align-items:center; gap:8px; background:var(--ink); color:var(--paper);
+    box-shadow:3px 3px 0 var(--ink); transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink);}
+  .btn-line{background:transparent; color:var(--ink); box-shadow:3px 3px 0 var(--ink-soft); border-color:var(--ink-soft);}
+  .btn-line:active{box-shadow:1px 1px 0 var(--ink-soft);}
+
+  .pin-note{font-family:var(--hand); font-size:1.05rem; color:var(--ink-soft); transform:rotate(1deg);}
+
+  /* ============ today card - hand drawn ring ============ */
+  .today-card{
+    background:var(--paper2); border:2.5px solid var(--ink); border-radius:4px;
+    padding:22px 22px 18px; position:relative; transform:rotate(.6deg);
+    box-shadow:6px 6px 0 var(--ink);
+  }
+  .today-card::before{
+    content:""; position:absolute; top:-12px; left:38%; width:64px; height:24px;
+    background:var(--tape); opacity:.85; transform:rotate(-3deg);
+    box-shadow:0 1px 2px rgba(0,0,0,.2);
+  }
+  .today-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2px;}
+  .today-label{font-family:var(--hand2); font-size:1.15rem; color:var(--ink);}
+  .today-date{font-family:var(--mono); font-size:.68rem; color:var(--ink-soft);}
+
+  svg.gauge{display:block; margin:4px auto 0;}
+  .gauge-bg{fill:none; stroke:var(--ink); stroke-width:13; opacity:.12;}
+  .gauge-seg{fill:none; stroke-linecap:round; transition:stroke-dasharray 1s cubic-bezier(.2,.9,.3,1);}
+  .gauge-center-num{font-family:var(--hand); font-size:3.1rem; font-weight:700; fill:var(--ink);}
+  .gauge-center-unit{font-family:var(--mono); font-size:.62rem; fill:var(--ink-soft); letter-spacing:.04em;}
+
+  .ring-legend{display:flex; flex-wrap:wrap; gap:8px 14px; justify-content:center; margin-top:10px;}
+  .leg-item{display:flex; align-items:center; gap:6px; font-size:.78rem; color:var(--ink); font-weight:600;}
+  .leg-dot{width:10px; height:10px; border-radius:2px; flex-shrink:0; border:1.5px solid var(--ink);}
+  .leg-val{font-family:var(--mono); opacity:.65; font-size:.7rem; font-weight:400;}
+
+  .ring-compare{
+    margin-top:14px; padding-top:12px; border-top:1.5px dashed var(--ink-soft);
+    text-align:center; font-family:var(--hand2); font-size:.98rem; color:var(--ink-soft); line-height:1.45;
+  }
+  .ring-compare b{color:var(--leaf-dark);}
+
+  /* ============ stat strip - like sticky notes ============ */
+  .stat-row{display:flex; gap:16px; flex-wrap:wrap; margin:8px 0 36px;}
+  .stat-card{
+    flex:1; min-width:140px; background:#fff; border:2px solid var(--ink); border-radius:3px;
+    padding:14px 16px; position:relative;
+  }
+  .stat-card:nth-child(1){transform:rotate(-1.2deg); background:#F4EFD8;}
+  .stat-card:nth-child(2){transform:rotate(.8deg); background:#EAF0E2;}
+  .stat-card:nth-child(3){transform:rotate(-.6deg); background:#F2E6DC;}
+  .stat-card:nth-child(4){transform:rotate(1.1deg); background:#E4ECEE;}
+  .stat-num{font-family:var(--hand); font-size:2.1rem; font-weight:700; color:var(--ink); line-height:1;}
+  .stat-num .u{font-family:var(--mono); font-size:.62rem; color:var(--ink-soft); font-weight:400; margin-left:3px;}
+  .stat-cap{font-family:var(--hand2); font-size:.84rem; color:var(--ink-soft); margin-top:5px;}
+
+  /* ============ sections ============ */
+  section{padding:38px 0;}
+  .sec-head{margin-bottom:24px;}
+  .sec-num{font-family:var(--mono); font-size:.72rem; color:var(--rust); letter-spacing:.05em;}
+  h2.sec-title{
+    font-family:var(--sans); font-weight:800; font-size:clamp(1.4rem,2.2vw,1.85rem);
+    color:var(--ink); letter-spacing:-.01em; margin:3px 0 6px;
+  }
+  h2.sec-title .scribble2{font-family:var(--hand); color:var(--leaf-dark); font-weight:700; font-size:1.15em;}
+  .sec-note{font-family:var(--hand2); font-size:1rem; color:var(--ink-soft); max-width:50ch;}
+
+  hr.tear{border:none; border-top:2px dashed var(--ink-soft); margin:6px 0; opacity:.5;}
+
+  .panel{
+    background:#fff; border:2.5px solid var(--ink); border-radius:5px; padding:26px;
+    box-shadow:5px 5px 0 var(--ink);
+  }
+
+  .log-grid{display:grid; grid-template-columns:1.05fr 1fr; gap:30px;}
+
+  .cat-picker{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-bottom:18px;}
+  .cat-btn{
+    background:var(--paper); border:2px solid var(--ink); border-radius:7px;
+    padding:11px 8px; cursor:pointer; text-align:center; transition:transform .12s ease, background .15s ease;
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+  }
+  .cat-btn:hover{transform:translateY(-2px);}
+  .cat-btn.sel{background:var(--leaf); border-color:var(--ink); color:#fff;}
+  .cat-btn.sel .cat-name{color:#fff;}
+  .cat-icon{font-size:1.25rem;}
+  .cat-name{font-family:var(--sans); font-size:.72rem; font-weight:700; color:var(--ink);}
+
+  .field{margin-bottom:14px;}
+  .field label{
+    display:block; font-family:var(--hand2); font-size:.92rem; color:var(--ink-soft); margin-bottom:5px;
+  }
+  .field select, .field input{
+    width:100%; padding:9px 11px; border-radius:6px; border:2px solid var(--ink);
+    background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:.9rem; font-weight:500;
+  }
+  .field select{cursor:pointer;}
+
+  .est-readout{
+    background:#FBF1E4; border:2px dashed var(--mustard); border-radius:7px;
+    padding:13px 15px; margin:4px 0 16px; display:flex; align-items:baseline; justify-content:space-between;
+  }
+  .est-readout .u{font-family:var(--hand2); font-size:.92rem; color:var(--ink-soft);}
+  .est-readout .n{font-family:var(--hand); font-size:1.7rem; color:var(--rust); font-weight:700;}
+
+  .log-list{display:flex; flex-direction:column; max-height:400px; overflow-y:auto; padding-right:4px;}
+  .log-list::-webkit-scrollbar{width:5px;}
+  .log-list::-webkit-scrollbar-thumb{background:var(--ink-soft); border-radius:3px;}
+  .log-row{
+    display:flex; align-items:center; gap:11px; padding:11px 2px;
+    border-bottom:1.5px dashed var(--ink-soft); opacity:0;
+    animation:rowIn .35s ease forwards;
+  }
+  @keyframes rowIn{ to{opacity:1;} }
+  .log-row:last-child{border-bottom:none;}
+  .log-ico{
+    width:32px; height:32px; border-radius:6px; display:flex; align-items:center; justify-content:center;
+    font-size:1rem; flex-shrink:0; border:2px solid var(--ink);
+  }
+  .log-meta{flex:1; min-width:0;}
+  .log-title{font-family:var(--sans); font-size:.85rem; font-weight:700; color:var(--ink);}
+  .log-sub{font-family:var(--mono); font-size:.66rem; color:var(--ink-soft); margin-top:1px;}
+  .log-val{font-family:var(--hand); font-size:1.1rem; color:var(--rust); font-weight:700; white-space:nowrap;}
+  .log-del{background:none; border:none; color:var(--ink-soft); cursor:pointer; font-size:1rem; padding:3px 5px; opacity:.4;}
+  .log-del:hover{opacity:1; color:var(--rust);}
+  .empty-log{padding:34px 8px; text-align:center; font-family:var(--hand2); color:var(--ink-soft); font-size:1rem; line-height:1.6;}
+
+  /* strata */
+  .strata{display:flex; flex-direction:column; gap:14px;}
+  .strata-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px;}
+  .strata-name{display:flex; align-items:center; gap:7px; font-family:var(--sans); font-size:.85rem; font-weight:700; color:var(--ink);}
+  .strata-pct{font-family:var(--mono); font-size:.7rem; color:var(--ink-soft);}
+  .strata-track{height:13px; background:var(--paper); border:2px solid var(--ink); border-radius:4px; overflow:hidden;}
+  .strata-fill{height:100%; transition:width 1s cubic-bezier(.2,.9,.3,1);}
+
+  /* week chart */
+  .chart-wrap{display:flex; align-items:flex-end; gap:11px; height:190px; padding:18px 4px 0;}
+  .chart-col{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:7px;}
+  .chart-bar-track{width:100%; height:100%; display:flex; align-items:flex-end; position:relative;}
+  .chart-bar{
+    width:100%; border-radius:4px 4px 2px 2px; background:var(--leaf); border:2px solid var(--ink);
+    transition:height 1s cubic-bezier(.2,.9,.3,1); position:relative;
+  }
+  .chart-bar.over{background:var(--rust);}
+  .chart-bar-val{position:absolute; top:-20px; left:50%; transform:translateX(-50%); font-family:var(--mono); font-size:.62rem; color:var(--ink-soft); white-space:nowrap;}
+  .chart-label{font-family:var(--hand2); font-size:.85rem; color:var(--ink-soft);}
+
+  /* insights */
+  .insight-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  .insight-card{
+    background:#fff; border:2.5px solid var(--ink); border-radius:6px; padding:20px;
+    display:flex; flex-direction:column; gap:11px; box-shadow:4px 4px 0 var(--ink);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .insight-card:nth-child(2){transform:rotate(.5deg);}
+  .insight-card:nth-child(3){transform:rotate(-.5deg);}
+  .insight-card:hover{transform:translateY(-3px) rotate(0deg); box-shadow:6px 6px 0 var(--ink);}
+  .insight-top{display:flex; justify-content:space-between; align-items:flex-start;}
+  .insight-ico{font-size:1.4rem;}
+  .insight-save{
+    font-family:var(--mono); font-size:.66rem; padding:3px 8px; border-radius:20px;
+    background:var(--leaf); color:#fff; border:1.5px solid var(--ink); white-space:nowrap;
+  }
+  .insight-title{font-family:var(--sans); font-size:1.05rem; font-weight:700; color:var(--ink); line-height:1.3;}
+  .insight-body{font-size:.84rem; line-height:1.6; color:var(--ink-soft);}
+  .insight-tag{font-family:var(--hand2); font-size:.85rem; color:var(--blue);}
+
+  /* goal */
+  .goal-box{display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+  .goal-slider{flex:1; min-width:220px;}
+  .goal-slider-top{display:flex; justify-content:space-between; font-family:var(--hand2); font-size:1rem; color:var(--ink-soft); margin-bottom:8px;}
+  input[type=range]{-webkit-appearance:none; width:100%; height:7px; border-radius:4px; background:var(--paper); border:2px solid var(--ink); outline:none;}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:22px; height:22px; border-radius:50%;
+    background:var(--mustard); cursor:pointer; border:2.5px solid var(--ink);
+  }
+
+  footer{padding:44px 0 60px; text-align:center;}
+  .footer-line{font-family:var(--hand2); font-size:.95rem; color:var(--ink-soft); line-height:1.8;}
+
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(16px) rotate(-1deg);
+    background:var(--leaf); color:#fff; font-family:var(--sans); font-weight:700; font-size:.85rem;
+    padding:11px 20px; border-radius:7px; border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink);
+    opacity:0; pointer-events:none; transition:all .3s cubic-bezier(.2,.9,.3,1); z-index:200;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0) rotate(-1deg);}
+
+  @media (max-width: 880px){
+    .hero-grid{grid-template-columns:1fr;}
+    .log-grid{grid-template-columns:1fr;}
+    .insight-grid{grid-template-columns:1fr;}
+    .cat-picker{grid-template-columns:repeat(2,1fr);}
+    .stat-row{flex-direction:column;}
+    .today-card{transform:rotate(0);}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<div class="wrap">
+  <header>
+    <div class="head-row">
+      <div>
+        <span class="logo">terra<span class="dot">.</span>log</span>
+        <div class="logo-sub">a notebook for tracking what you actually emit</div>
+      </div>
+      <nav>
+        <button class="nav-link active" data-target="log">log</button>
+        <button class="nav-link" data-target="trends">patterns</button>
+        <button class="nav-link" data-target="insights">ideas</button>
+        <button class="nav-link" data-target="goal">target</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="scrawl-tag">started this after a guilty-feeling flight ✈️</span>
+        <h1 class="hero-title">i kept wondering<br>where it all <span class="scribble">actually</span><br>goes.</h1>
+        <p class="hero-sub">so i built this instead of just feeling vaguely bad about it. log a trip, a meal, a load of laundry — <span class="hl">whatever you did today</span> — and it adds up your footprint the same way a checkbook adds up money. no lecture, just the numbers.</p>
+        <div class="hero-actions">
+          <button class="btn" id="heroLogBtn">log something →</button>
+          <button class="btn btn-line" id="heroInsightBtn">show me patterns</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="today-card">
+          <div class="today-head">
+            <span class="today-label">today, so far</span>
+            <span class="today-date" id="todayDate">—</span>
+          </div>
+          <svg class="gauge" width="260" height="260" viewBox="0 0 260 260">
+            <circle class="gauge-bg" cx="130" cy="130" r="102"></circle>
+            <g id="gaugeSegs" transform="rotate(-90 130 130)"></g>
+            <text x="130" y="122" text-anchor="middle" class="gauge-center-num" id="gaugeCenterNum">0</text>
+            <text x="130" y="148" text-anchor="middle" class="gauge-center-unit" id="gaugeCenterUnit">kg co2e</text>
+          </svg>
+          <div class="ring-legend" id="ringLegend"></div>
+          <div class="ring-compare" id="ringCompare">empty page — log your first thing below</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAT STRIP -->
+  <div class="stat-row" id="statStrip">
+    <div class="stat-card">
+      <div class="stat-num" id="statWeek">0<span class="u">kg</span></div>
+      <div class="stat-cap">past 7 days</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statAvg">0<span class="u">kg/day</span></div>
+      <div class="stat-cap">daily average</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statStreak">0<span class="u">days</span></div>
+      <div class="stat-cap">logging streak</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statTrees">0<span class="u">trees/yr</span></div>
+      <div class="stat-cap">to offset this pace</div>
+    </div>
+  </div>
+
+  <!-- LOG -->
+  <section id="log">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <h2 class="sec-title">what did you <span class="scribble2">do</span> today?</h2>
+      <div class="sec-note">pick a category, give it rough numbers — doesn't need to be exact, just honest.</div>
+    </div>
+
+    <div class="panel">
+      <div class="log-grid">
+        <div>
+          <div class="cat-picker" id="catPicker"></div>
+          <div id="dynamicFields"></div>
+
+          <div class="est-readout">
+            <span class="u">comes out to about</span>
+            <span class="n" id="estVal">0.00 kg</span>
+          </div>
+
+          <button class="btn" id="addEntryBtn" style="width:100%; justify-content:center;">add it to today's log</button>
+        </div>
+
+        <div>
+          <label style="font-family:var(--hand2); font-size:1rem; color:var(--ink-soft); display:block; margin-bottom:10px;">today's entries</label>
+          <div class="log-list" id="logList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="tear">
+
+  <!-- TRENDS -->
+  <section id="trends">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <h2 class="sec-title">where it's <span class="scribble2">piling up</span></h2>
+      <div class="sec-note">the bars below are basically sediment — whatever you log most settles to the top.</div>
+    </div>
+
+    <div class="log-grid" style="grid-template-columns:1fr 1fr;">
+      <div class="panel">
+        <div style="font-family:var(--sans); font-weight:700; margin-bottom:16px; font-size:.92rem;">by category, all time</div>
+        <div class="strata" id="strataList"></div>
+      </div>
+      <div class="panel">
+        <div style="font-family:var(--sans); font-weight:700; margin-bottom:2px; font-size:.92rem;">last 7 days</div>
+        <div class="chart-wrap" id="weekChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="tear">
+
+  <!-- INSIGHTS -->
+  <section id="insights">
+    <div class="sec-head">
+      <div class="sec-num">03</div>
+      <h2 class="sec-title">a few <span class="scribble2">ideas</span>, based on your own log</h2>
+      <div class="sec-note">these aren't generic tips — they're pulled from whatever's actually weighing your numbers down.</div>
+    </div>
+    <div class="insight-grid" id="insightGrid"></div>
+  </section>
+
+  <hr class="tear">
+
+  <!-- GOAL -->
+  <section id="goal">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <h2 class="sec-title">pick a <span class="scribble2">ceiling</span></h2>
+      <div class="sec-note">for reference: the global average sits near 12.7 kg/day. a 2°C-aligned target is closer to 6.</div>
+    </div>
+    <div class="panel">
+      <div class="goal-box">
+        <div class="goal-slider">
+          <div class="goal-slider-top">
+            <span>daily target</span>
+            <span id="goalReadout">8.0 kg</span>
+          </div>
+          <input type="range" id="goalSlider" min="2" max="20" step="0.5" value="8">
+        </div>
+        <button class="btn btn-line" id="saveGoalBtn">save it</button>
+      </div>
+      <div style="margin-top:16px; font-family:var(--hand2); font-size:1rem; color:var(--ink-soft);" id="goalStatus"></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-line">terra.log — numbers are estimates from common public conversion factors, not lab measurements.<br>everything stays in this browser. i'm not collecting any of it.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">saved</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ EMISSION FACTORS (kg CO2e) ============ */
+  const CATS = {
+    transport: { name:"Transport", icon:"🚗", color:"#B5562E",
+      fields:[
+        {key:"mode", label:"how'd you get there", type:"select", options:[
+          {v:"car_petrol", l:"Car (petrol)", f:0.192},
+          {v:"car_diesel", l:"Car (diesel)", f:0.171},
+          {v:"car_electric", l:"Car (electric)", f:0.053},
+          {v:"bus", l:"Bus", f:0.105},
+          {v:"train", l:"Train", f:0.041},
+          {v:"flight_short", l:"Flight (short-haul)", f:0.255},
+          {v:"flight_long", l:"Flight (long-haul)", f:0.195},
+          {v:"bike_walk", l:"Bike / Walk", f:0}
+        ]},
+        {key:"amount", label:"distance, in km", type:"number", placeholder:"e.g. 12", default:10}
+      ],
+      calc:(v)=> v.amount * v._modeFactor
+    },
+    food: { name:"Food", icon:"🍽️", color:"#4C6B3C",
+      fields:[
+        {key:"mode", label:"what'd you eat", type:"select", options:[
+          {v:"beef", l:"Beef-based meal", f:6.61},
+          {v:"lamb", l:"Lamb-based meal", f:5.0},
+          {v:"pork_chicken", l:"Pork / Chicken meal", f:1.5},
+          {v:"fish", l:"Fish-based meal", f:1.2},
+          {v:"vegetarian", l:"Vegetarian meal", f:0.6},
+          {v:"vegan", l:"Vegan meal", f:0.4}
+        ]},
+        {key:"amount", label:"how many meals", type:"number", placeholder:"e.g. 1", default:1}
+      ],
+      calc:(v)=> v.amount * v._modeFactor
+    },
+    energy: { name:"Home Energy", icon:"⚡", color:"#C99A2E",
+      fields:[
+        {key:"mode", label:"source", type:"select", options:[
+          {v:"grid_elec", l:"Grid electricity (kWh)", f:0.475},
+          {v:"natural_gas", l:"Natural gas (kWh)", f:0.202},
+          {v:"solar", l:"Solar / renewable (kWh)", f:0.041}
+        ]},
+        {key:"amount", label:"usage, in kWh", type:"number", placeholder:"e.g. 5", default:5}
+      ],
+      calc:(v)=> v.amount * v._modeFactor
+    },
+    shopping: { name:"Shopping", icon:"🛍️", color:"#3E6E8E",
+      fields:[
+        {key:"mode", label:"what'd you buy", type:"select", options:[
+          {v:"clothing", l:"Clothing item", f:10.0},
+          {v:"electronics", l:"Electronics item", f:85.0},
+          {v:"packaging_plastic", l:"Plastic packaging (kg)", f:6.0},
+          {v:"general", l:"General goods ($ spent)", f:0.4}
+        ]},
+        {key:"amount", label:"how many", type:"number", placeholder:"e.g. 1", default:1}
+      ],
+      calc:(v)=> v.amount * v._modeFactor
+    },
+    water: { name:"Water", icon:"💧", color:"#3E6E8E",
+      fields:[
+        {key:"mode", label:"what for", type:"select", options:[
+          {v:"shower", l:"Shower (per min)", f:0.18},
+          {v:"laundry", l:"Laundry load", f:0.6},
+          {v:"dishwasher", l:"Dishwasher load", f:0.5}
+        ]},
+        {key:"amount", label:"how much", type:"number", placeholder:"e.g. 8", default:8}
+      ],
+      calc:(v)=> v.amount * v._modeFactor
+    },
+    waste: { name:"Waste", icon:"🗑️", color:"#8A8A4E",
+      fields:[
+        {key:"mode", label:"disposal", type:"select", options:[
+          {v:"landfill", l:"General waste (kg)", f:0.58},
+          {v:"recycled", l:"Recycled (kg)", f:0.05},
+          {v:"composted", l:"Composted (kg)", f:0.01}
+        ]},
+        {key:"amount", label:"weight, in kg", type:"number", placeholder:"e.g. 1", default:1}
+      ],
+      calc:(v)=> v.amount * v._modeFactor
+    }
+  };
+  const CAT_ORDER = Object.keys(CATS);
+
+  /* ============ STATE ============ */
+  const STORE_KEY = "terralog_entries_v1";
+  const GOAL_KEY = "terralog_goal_v1";
+  let entries = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+  let dailyGoal = parseFloat(localStorage.getItem(GOAL_KEY) || "8");
+  let selectedCat = "transport";
+
+  function todayStr(){ return new Date().toISOString().slice(0,10); }
+  function uid(){ return Math.random().toString(36).slice(2,10); }
+  function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(entries)); }
+
+  /* ============ TOAST ============ */
+  let toastTimer;
+  const toastMsgs = ["saved", "logged it", "got it", "added", "noted"];
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> t.classList.remove('show'), 2000);
+  }
+
+  /* ============ NAV ============ */
+  document.querySelectorAll('.nav-link').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = document.getElementById(btn.dataset.target);
+      if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  document.getElementById('heroLogBtn').addEventListener('click', ()=> document.getElementById('log').scrollIntoView({behavior:'smooth'}));
+  document.getElementById('heroInsightBtn').addEventListener('click', ()=> document.getElementById('insights').scrollIntoView({behavior:'smooth'}));
+
+  /* ============ CATEGORY PICKER ============ */
+  function renderCatPicker(){
+    const wrap = document.getElementById('catPicker');
+    wrap.innerHTML = '';
+    CAT_ORDER.forEach(key=>{
+      const c = CATS[key];
+      const btn = document.createElement('button');
+      btn.className = 'cat-btn' + (key===selectedCat ? ' sel' : '');
+      btn.innerHTML = `<span class="cat-icon">${c.icon}</span><span class="cat-name">${c.name}</span>`;
+      btn.addEventListener('click', ()=>{ selectedCat = key; renderCatPicker(); renderFields(); });
+      wrap.appendChild(btn);
+    });
+  }
+
+  /* ============ DYNAMIC FIELDS ============ */
+  function renderFields(){
+    const cat = CATS[selectedCat];
+    const wrap = document.getElementById('dynamicFields');
+    wrap.innerHTML = '';
+    cat.fields.forEach(f=>{
+      const fieldDiv = document.createElement('div');
+      fieldDiv.className = 'field';
+      const label = document.createElement('label');
+      label.textContent = f.label;
+      fieldDiv.appendChild(label);
+      if(f.type === 'select'){
+        const sel = document.createElement('select');
+        sel.id = 'f_' + f.key;
+        f.options.forEach(o=>{
+          const opt = document.createElement('option');
+          opt.value = o.v; opt.textContent = o.l; opt.dataset.factor = o.f;
+          sel.appendChild(opt);
+        });
+        sel.addEventListener('change', updateEstimate);
+        fieldDiv.appendChild(sel);
+      } else {
+        const inp = document.createElement('input');
+        inp.type = 'number'; inp.min = '0'; inp.step = 'any';
+        inp.id = 'f_' + f.key;
+        inp.placeholder = f.placeholder || '';
+        inp.value = f.default !== undefined ? f.default : '';
+        inp.addEventListener('input', updateEstimate);
+        fieldDiv.appendChild(inp);
+      }
+      wrap.appendChild(fieldDiv);
+    });
+    updateEstimate();
+  }
+
+  function getCurrentValues(){
+    const cat = CATS[selectedCat];
+    const v = {};
+    let modeFactor = 0, modeLabel = '';
+    cat.fields.forEach(f=>{
+      const el = document.getElementById('f_' + f.key);
+      if(!el) return;
+      if(f.type === 'select'){
+        v[f.key] = el.value;
+        const opt = el.options[el.selectedIndex];
+        modeFactor = parseFloat(opt.dataset.factor);
+        modeLabel = opt.textContent;
+      } else {
+        v[f.key] = parseFloat(el.value) || 0;
+      }
+    });
+    v._modeFactor = modeFactor;
+    v._modeLabel = modeLabel;
+    return v;
+  }
+
+  function updateEstimate(){
+    const cat = CATS[selectedCat];
+    const v = getCurrentValues();
+    const result = Math.max(0, cat.calc(v));
+    document.getElementById('estVal').textContent = result.toFixed(2) + ' kg';
+    return result;
+  }
+
+  document.getElementById('addEntryBtn').addEventListener('click', ()=>{
+    const cat = CATS[selectedCat];
+    const v = getCurrentValues();
+    const result = Math.max(0, cat.calc(v));
+    const entry = {
+      id: uid(), cat: selectedCat, label: v._modeLabel || cat.name,
+      amount: v.amount, value: Math.round(result*100)/100,
+      date: todayStr(), ts: Date.now()
+    };
+    entries.push(entry);
+    save();
+    renderAll();
+    showToast(toastMsgs[Math.floor(Math.random()*toastMsgs.length)]);
+  });
+
+  function deleteEntry(id){
+    entries = entries.filter(e=>e.id !== id);
+    save();
+    renderAll();
+  }
+
+  function entriesForDate(d){ return entries.filter(e=>e.date===d); }
+  function sumEntries(list){ return list.reduce((s,e)=>s+e.value,0); }
+
+  function last7Dates(){
+    const arr = [];
+    for(let i=6;i>=0;i--){
+      const d = new Date();
+      d.setDate(d.getDate()-i);
+      arr.push(d.toISOString().slice(0,10));
+    }
+    return arr;
+  }
+
+  function computeStreak(){
+    let streak = 0;
+    let d = new Date();
+    while(true){
+      const ds = d.toISOString().slice(0,10);
+      if(!entries.some(e=>e.date===ds)) break;
+      streak++;
+      d.setDate(d.getDate()-1);
+    }
+    return streak;
+  }
+
+  /* ============ RENDER: GAUGE ============ */
+  function renderGauge(){
+    const today = todayStr();
+    document.getElementById('todayDate').textContent = new Date().toLocaleDateString('en-US', {month:'short', day:'numeric'});
+    const todays = entriesForDate(today);
+    const total = sumEntries(todays);
+    document.getElementById('gaugeCenterNum').textContent = total.toFixed(1);
+
+    const byCat = {};
+    todays.forEach(e=>{ byCat[e.cat] = (byCat[e.cat]||0) + e.value; });
+
+    const segWrap = document.getElementById('gaugeSegs');
+    segWrap.innerHTML = '';
+    const R = 102;
+    const circumference = 2 * Math.PI * R;
+
+    if(total <= 0){
+      document.getElementById('ringCompare').textContent = "empty page — log your first thing below";
+      document.getElementById('ringLegend').innerHTML = '';
+      return;
+    }
+
+    let offsetAcc = 0;
+    const gapDeg = 2;
+    const legend = document.getElementById('ringLegend');
+    legend.innerHTML = '';
+
+    Object.keys(byCat).sort((a,b)=>byCat[b]-byCat[a]).forEach(catKey=>{
+      const val = byCat[catKey];
+      const frac = val / total;
+      const segLen = Math.max(0, frac * circumference - gapDeg);
+      const circle = document.createElementNS("http://www.w3.org/2000/svg","circle");
+      circle.setAttribute("cx","130"); circle.setAttribute("cy","130"); circle.setAttribute("r", R);
+      circle.setAttribute("class","gauge-seg");
+      circle.setAttribute("stroke", CATS[catKey].color);
+      circle.setAttribute("stroke-width","13");
+      circle.setAttribute("stroke-dasharray", `${segLen} ${circumference-segLen}`);
+      circle.setAttribute("stroke-dashoffset", -offsetAcc);
+      segWrap.appendChild(circle);
+      offsetAcc += frac * circumference;
+
+      const li = document.createElement('div');
+      li.className = 'leg-item';
+      li.innerHTML = `<span class="leg-dot" style="background:${CATS[catKey].color}"></span>${CATS[catKey].name} <span class="leg-val">${val.toFixed(1)}kg</span>`;
+      legend.appendChild(li);
+    });
+
+    const globalAvg = 12.7;
+    const diffPct = Math.round((1 - total/globalAvg) * 100);
+    let compareTxt;
+    if(total < globalAvg){
+      compareTxt = `that's about <b>${Math.abs(diffPct)}% under</b> the global daily average (${globalAvg}kg)`;
+    } else {
+      compareTxt = `that's about <b>${Math.abs(diffPct)}% over</b> the global daily average (${globalAvg}kg)`;
+    }
+    document.getElementById('ringCompare').innerHTML = compareTxt;
+  }
+
+  /* ============ RENDER: LOG LIST ============ */
+  function renderLogList(){
+    const today = todayStr();
+    const todays = entriesForDate(today).slice().sort((a,b)=>b.ts-a.ts);
+    const wrap = document.getElementById('logList');
+    if(todays.length === 0){
+      wrap.innerHTML = `<div class="empty-log">nothing here yet today —<br>your first entry starts the ring up top</div>`;
+      return;
+    }
+    wrap.innerHTML = '';
+    todays.forEach((e,i)=>{
+      const cat = CATS[e.cat];
+      const row = document.createElement('div');
+      row.className = 'log-row';
+      row.style.animationDelay = (i*0.04)+'s';
+      row.innerHTML = `
+        <div class="log-ico" style="background:${cat.color}22; color:${cat.color}">${cat.icon}</div>
+        <div class="log-meta">
+          <div class="log-title">${e.label}</div>
+          <div class="log-sub">${cat.name} · ${e.amount} unit(s)</div>
+        </div>
+        <div class="log-val">${e.value.toFixed(2)}</div>
+        <button class="log-del" data-id="${e.id}" aria-label="remove entry">✕</button>
+      `;
+      wrap.appendChild(row);
+    });
+    wrap.querySelectorAll('.log-del').forEach(b=>{
+      b.addEventListener('click', ()=> deleteEntry(b.dataset.id));
+    });
+  }
+
+  /* ============ RENDER: STAT ROW ============ */
+  function renderStats(){
+    const dates = last7Dates();
+    const weekEntries = entries.filter(e=>dates.includes(e.date));
+    const weekTotal = sumEntries(weekEntries);
+    const avg = weekTotal / 7;
+    const streak = computeStreak();
+    const annualKg = avg * 365;
+    const treesEquiv = annualKg / 21;
+
+    document.getElementById('statWeek').innerHTML = `${weekTotal.toFixed(1)}<span class="u">kg</span>`;
+    document.getElementById('statAvg').innerHTML = `${avg.toFixed(1)}<span class="u">kg/day</span>`;
+    document.getElementById('statStreak').innerHTML = `${streak}<span class="u">days</span>`;
+    document.getElementById('statTrees').innerHTML = `${treesEquiv.toFixed(1)}<span class="u">trees/yr</span>`;
+  }
+
+  /* ============ RENDER: STRATA ============ */
+  function renderStrata(){
+    const wrap = document.getElementById('strataList');
+    if(entries.length === 0){
+      wrap.innerHTML = `<div class="empty-log">nothing logged yet — once you add a few entries, this fills in</div>`;
+      return;
+    }
+    const byCat = {};
+    let total = 0;
+    entries.forEach(e=>{ byCat[e.cat] = (byCat[e.cat]||0) + e.value; total += e.value; });
+
+    wrap.innerHTML = '';
+    CAT_ORDER.slice().sort((a,b)=>(byCat[b]||0)-(byCat[a]||0)).forEach(key=>{
+      const val = byCat[key] || 0;
+      if(val === 0) return;
+      const pct = total > 0 ? (val/total*100) : 0;
+      const cat = CATS[key];
+      const row = document.createElement('div');
+      row.className = 'strata-row';
+      row.innerHTML = `
+        <div class="strata-top">
+          <span class="strata-name">${cat.icon} ${cat.name}</span>
+          <span class="strata-pct">${pct.toFixed(0)}% · ${val.toFixed(1)}kg</span>
+        </div>
+        <div class="strata-track"><div class="strata-fill" style="width:0%; background:${cat.color}"></div></div>
+      `;
+      wrap.appendChild(row);
+      requestAnimationFrame(()=>{
+        setTimeout(()=>{ row.querySelector('.strata-fill').style.width = pct + '%'; }, 50);
+      });
+    });
+  }
+
+  /* ============ RENDER: WEEK CHART ============ */
+  function renderWeekChart(){
+    const dates = last7Dates();
+    const wrap = document.getElementById('weekChart');
+    wrap.innerHTML = '';
+    const maxVal = Math.max(dailyGoal, ...dates.map(d=>sumEntries(entriesForDate(d))), 1);
+
+    dates.forEach(d=>{
+      const val = sumEntries(entriesForDate(d));
+      const heightPct = Math.min(100, (val / maxVal) * 100);
+      const isOver = val > dailyGoal;
+      const dayLabel = new Date(d + 'T00:00:00').toLocaleDateString('en-US', {weekday:'short'}).toLowerCase();
+      const col = document.createElement('div');
+      col.className = 'chart-col';
+      col.innerHTML = `
+        <div class="chart-bar-track">
+          <div class="chart-bar ${isOver?'over':''}" style="height:0%;">
+            <span class="chart-bar-val">${val.toFixed(1)}</span>
+          </div>
+        </div>
+        <span class="chart-label">${dayLabel}</span>
+      `;
+      wrap.appendChild(col);
+      requestAnimationFrame(()=>{
+        setTimeout(()=>{ col.querySelector('.chart-bar').style.height = heightPct + '%'; }, 80);
+      });
+    });
+  }
+
+  /* ============ RENDER: INSIGHTS ============ */
+  function generateInsights(){
+    const byCat = {};
+    entries.forEach(e=>{ byCat[e.cat] = (byCat[e.cat]||0) + e.value; });
+    const sorted = CAT_ORDER.slice().sort((a,b)=>(byCat[b]||0)-(byCat[a]||0));
+
+    const library = {
+      transport: [
+        {ico:"🚆", title:"swap one car trip for the train, weekly", body:"a 10km petrol trip vs. the same distance by train — do that swap once a week and it adds up over a year.", save: ((CATS.transport.fields[0].options[0].f - CATS.transport.fields[0].options[3].f)*10*52).toFixed(0)},
+        {ico:"🚲", title:"walk or bike anything under 3km", body:"short car trips are surprisingly dirty per km because the engine never gets warm. an easy one to cut entirely.", save: (CATS.transport.fields[0].options[0].f*3*150).toFixed(0)},
+        {ico:"✈️", title:"combine flights instead of splitting them", body:"long-haul flights carry a big fixed cost regardless of distance. fewer, fuller trips beats more, smaller ones.", save: "300+"}
+      ],
+      food: [
+        {ico:"🥗", title:"one plant-based day a week", body:"beef is the heaviest thing on a plate by a wide margin. one weekly swap to something vegetarian makes a real dent.", save: ((CATS.food.fields[0].options[0].f - CATS.food.fields[0].options[4].f)*52).toFixed(0)},
+        {ico:"🐟", title:"chicken or fish over red meat", body:"roughly a quarter of the footprint of beef, meal for meal. an easy default to switch.", save: ((CATS.food.fields[0].options[0].f - CATS.food.fields[0].options[2].f)*30).toFixed(0)}
+      ],
+      energy: [
+        {ico:"🔆", title:"run heavy appliances off-peak", body:"grid carbon intensity shifts through the day. laundry and dishwashers at the right hour can lower the effective cost.", save: (CATS.energy.fields[0].options[0].f*100*0.3).toFixed(0)},
+        {ico:"🌡️", title:"nudge the thermostat 1-2°c", body:"heating and cooling dominate home energy use — small adjustments compound fast across a season.", save: "80-150"}
+      ],
+      shopping: [
+        {ico:"♻️", title:"buy one less fast-fashion piece a month", body:"clothing carries a lot of embedded carbon in manufacturing. buying less (or secondhand) is high-leverage.", save: (CATS.shopping.fields[0].options[0].f*12).toFixed(0)},
+        {ico:"📦", title:"batch your online orders", body:"fewer, bigger shipments beats lots of small ones — less packaging, less transport overhead per item.", save: "40-60"}
+      ],
+      water: [
+        {ico:"🚿", title:"shave two minutes off showers", body:"most of a shower's footprint is the water heating, not the water itself. small time cuts, real savings.", save: (CATS.water.fields[0].options[0].f*2*365).toFixed(0)}
+      ],
+      waste: [
+        {ico:"🍂", title:"compost food scraps instead of bin", body:"food waste in landfill produces methane. composting it is a much lower-emission path.", save: ((CATS.waste.fields[0].options[0].f - CATS.waste.fields[0].options[2].f)*52).toFixed(0)}
+      ]
+    };
+
+    const picks = [];
+    for(const cat of sorted){
+      if(picks.length >= 3) break;
+      if(!library[cat]) continue;
+      const opts = library[cat];
+      const pick = opts[picks.filter(p=>p.cat===cat).length] || opts[0];
+      if(pick) picks.push({...pick, cat});
+    }
+    if(picks.length === 0){
+      return [
+        {ico:"🚆", title:"try transit for one regular trip", body:"pick a recurring car trip and swap it once this week — see the difference show up in your log.", save:"~50", cat:"transport"},
+        {ico:"🥗", title:"add one plant-based meal", body:"log a vegetarian meal this week and compare it to your usual in the breakdown above.", save:"~25", cat:"food"},
+        {ico:"🔆", title:"start tracking home energy", body:"a few energy entries will show how heating and appliances stack up against transport and food.", save:"~40", cat:"energy"}
+      ];
+    }
+    return picks;
+  }
+
+  function renderInsights(){
+    const grid = document.getElementById('insightGrid');
+    const picks = generateInsights();
+    grid.innerHTML = '';
+    picks.forEach(p=>{
+      const card = document.createElement('div');
+      card.className = 'insight-card';
+      card.innerHTML = `
+        <div class="insight-top">
+          <span class="insight-ico">${p.ico}</span>
+          <span class="insight-save">−${p.save}kg/yr</span>
+        </div>
+        <div>
+          <div class="insight-tag">${CATS[p.cat].name}</div>
+          <div class="insight-title">${p.title}</div>
+        </div>
+        <div class="insight-body">${p.body}</div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  /* ============ GOAL ============ */
+  const goalSlider = document.getElementById('goalSlider');
+  goalSlider.value = dailyGoal;
+  document.getElementById('goalReadout').textContent = `${parseFloat(goalSlider.value).toFixed(1)} kg`;
+  goalSlider.addEventListener('input', ()=>{
+    document.getElementById('goalReadout').textContent = `${parseFloat(goalSlider.value).toFixed(1)} kg`;
+  });
+  document.getElementById('saveGoalBtn').addEventListener('click', ()=>{
+    dailyGoal = parseFloat(goalSlider.value);
+    localStorage.setItem(GOAL_KEY, dailyGoal);
+    renderGoalStatus();
+    renderWeekChart();
+    showToast('target set');
+  });
+  function renderGoalStatus(){
+    const today = sumEntries(entriesForDate(todayStr()));
+    const el = document.getElementById('goalStatus');
+    if(today === 0){
+      el.textContent = `target's at ${dailyGoal.toFixed(1)}kg/day — log today's stuff to see how you're tracking`;
+    } else if(today <= dailyGoal){
+      el.innerHTML = `today: <b style="color:var(--leaf-dark)">${today.toFixed(1)}kg</b> — under your ${dailyGoal.toFixed(1)}kg target, nice`;
+    } else {
+      el.innerHTML = `today: <b style="color:var(--rust)">${today.toFixed(1)}kg</b> — ${(today-dailyGoal).toFixed(1)}kg over your ${dailyGoal.toFixed(1)}kg target`;
+    }
+  }
+
+  /* ============ MASTER RENDER ============ */
+  function renderAll(){
+    renderGauge();
+    renderLogList();
+    renderStats();
+    renderStrata();
+    renderWeekChart();
+    renderInsights();
+    renderGoalStatus();
+  }
+
+  /* ============ INIT ============ */
+  renderCatPicker();
+  renderFields();
+  renderAll();
+
+})();
+</script>
+</body>
+</html>
